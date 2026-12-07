@@ -1,0 +1,5 @@
+import {useStore} from '../store/StoreContext.jsx'
+export default function Footer(){
+  const {setPage}=useStore();
+  return <footer className='footer'><div className='container footer-grid'><div><h3>Baba Ahmad University</h3><p className='muted'>Knowledge, Character, Excellence. A private university in Abuja committed to world-class education, research and character.</p></div><div><h4>Quick Links</h4><p onClick={()=>setPage('academics')}>Academics</p><p onClick={()=>setPage('admissions')}>Admissions</p><p onClick={()=>setPage('student')}>Student Portal</p></div><div><h4>Faculties</h4><p>Computing • Engineering • Law</p><p>Medicine • Business • Arts</p></div><div><h4>Contact</h4><p>Plot 12, CBD, Abuja</p><p>admissions@ccuabuja.edu.ng</p><p>+234 800 000 0000</p></div></div><div className='container footer-bottom'>© 2026 Baba Ahmad University Abuja. All rights reserved.</div></footer>
+}

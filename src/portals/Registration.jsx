@@ -1,0 +1,8 @@
+import {useState} from 'react'
+import {useStore} from '../store/StoreContext.jsx'
+export default function Registration(){
+  const {setMatric,showToast,setPage}=useStore();
+  const [f,setF]=useState({name:'',email:'',programme:'Computer Science',guardian:''});
+  const submit=(e)=>{e.preventDefault();const m='BAU/2026/'+(f.programme.slice(0,3).toUpperCase())+'/'+Math.floor(1000+Math.random()*9000);setMatric(m);showToast('Registration successful! Matric: '+m);setPage('student')}
+  return <section className='section'><div className='container'><h2>New Student Registration</h2><div className='card application-form'><div className='form-heading'><h3>Student Details</h3><button className='form-close' type='button' aria-label='Close registration form' onClick={()=>setPage('home')}>×</button></div><form onSubmit={submit}><label htmlFor='registration-name'>Full Name</label><input id='registration-name' autoComplete='name' required value={f.name} onChange={e=>setF({...f,name:e.target.value})}/><label htmlFor='registration-email'>Email</label><input id='registration-email' type='email' autoComplete='email' required value={f.email} onChange={e=>setF({...f,email:e.target.value})}/><label htmlFor='registration-programme'>Programme</label><input id='registration-programme' required value={f.programme} onChange={e=>setF({...f,programme:e.target.value})}/><label htmlFor='registration-guardian'>Guardian Name & Phone</label><input id='registration-guardian' required value={f.guardian} onChange={e=>setF({...f,guardian:e.target.value})}/><button type='submit' className='btn'>Complete Registration → Generate Matric Number</button></form></div></div></section>
+}

@@ -1,0 +1,4 @@
+import {NEWS} from '../data/data.js'
+export default function NewsEvents(){
+  return <section className='section'><div className='container'><h2>News & Events</h2><div className='grid3' style={{marginTop:16}}>{NEWS.map(n=><div key={n.title} className='card'><span className='badge badge-review'>{n.cat} • {n.date}</span><h3>{n.title}</h3><p className='muted'>{n.body}</p></div>)}</div><h3 style={{marginTop:28}}>Upcoming Events</h3><div className='card'><p><b>Nov 20, 2026</b> - Open Day & Campus Tour</p><p><b>Dec 05, 2026</b> - Tech Week & Hackathon</p><p><b>Jan 15, 2027</b> - Matriculation Ceremony</p></div></div></section>
+}
